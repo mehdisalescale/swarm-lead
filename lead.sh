@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Main polling loop — the swarm lead
 # Monitors all tabs, auto-approves safe commands, logs to GitHub
-set -euo pipefail
+set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/lib/config.sh"
 
@@ -31,7 +31,7 @@ run() {
 
     # Run approval scan
     log "--- Cycle $cycle ---"
-    bash "$SCRIPT_DIR/approve.sh" 2>&1 | tee -a "$LOG_FILE"
+    bash "$SCRIPT_DIR/approve.sh" 2>&1
 
     # Check GitHub for blocked issues every 3rd cycle
     if (( cycle % 3 == 0 )); then
@@ -48,7 +48,7 @@ run() {
 
     # Status summary every 5th cycle
     if (( cycle % 5 == 0 )); then
-      bash "$SCRIPT_DIR/status.sh" 2>&1 | tee -a "$LOG_FILE"
+      bash "$SCRIPT_DIR/status.sh" 2>&1
     fi
 
     sleep "$POLL_INTERVAL"

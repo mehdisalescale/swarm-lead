@@ -2,7 +2,7 @@
 # Smart approval engine for zellij tabs
 # Reads screen dumps, classifies prompts, auto-approves safe ones
 
-set -euo pipefail
+set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/lib/config.sh"
 source "$SCRIPT_DIR/lib/zellij.sh"
